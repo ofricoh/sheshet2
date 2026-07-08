@@ -14,13 +14,13 @@
 :root {
 
   /* Side A label position */
-  --side-label-a-top:498px;
-  --side-label-a-right: 80px;
+  --side-label-a-top: 562px;
+  --side-label-a-right: 105px;
   --side-label-a-left: auto;
 
   /* Side B label position */
-  --side-label-b-top: 498px;
-  --side-label-b-left: 80px;
+  --side-label-b-top: 562px;
+  --side-label-b-left: 105px;
   --side-label-b-right: auto;
 
   /* Underline beneath the active side label */
@@ -53,8 +53,8 @@
 /* -------------------- B1 — Side B -------------------- */
 
 .track-b1 {
-  top: 305px;
-  left: 305px;
+  top: 345px;
+  left: 256px;
 }
 
 .track-b1 .song-dot {
@@ -86,8 +86,8 @@
 /* -------------------- B2 — Side B -------------------- */
 
 .track-b2 {
-  top: 409px;
-  left: 305px;
+  top: 461px;
+  left: 256px;
 }
 
 .track-b2 .song-dot {
@@ -119,8 +119,8 @@
 /* -------------------- B3 — Side B -------------------- */
 
 .track-b3 {
-  top: 512px;
-  left: 305px;
+  top: 576px;
+  left: 256px;
 }
 
 .track-b3 .song-dot {
@@ -152,8 +152,8 @@
 /* -------------------- B4 — Side B -------------------- */
 
 .track-b4 {
-  top: 615px;
-  left: 305px;
+  top: 692px;
+  left: 256px;
 }
 
 .track-b4 .song-dot {
@@ -185,7 +185,7 @@
 /* -------------------- A1 — Side A -------------------- */
 
 .track-a1 {
-  top: 307px;
+  top: 345px;
   right: 256px;
 }
 
@@ -218,8 +218,8 @@
 /* -------------------- A2 — Side A -------------------- */
 
 .track-a2 {
-  top: 409px;
-  right: 305px;
+  top: 461px;
+  right: 256px;
 }
 
 .track-a2 .song-dot {
@@ -251,8 +251,8 @@
 /* -------------------- A3 — Side A -------------------- */
 
 .track-a3 {
-  top: 512px;
-  right: 305px;
+  top: 576px;
+  right: 256px;
 }
 
 .track-a3 .song-dot {
@@ -284,8 +284,8 @@
 /* -------------------- A4 — Side A -------------------- */
 
 .track-a4 {
-  top: 615px;
-  right: 305px;
+  top: 692px;
+  right: 256px;
 }
 
 .track-a4 .song-dot {
@@ -317,8 +317,8 @@
 /* -------------------- A5 — Side A -------------------- */
 
 .track-a5 {
-  top: 715px;
-  right: 305px;
+  top: 805px;
+  right: 256px;
 }
 
 .track-a5 .song-dot {
