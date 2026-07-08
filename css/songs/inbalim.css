@@ -1,0 +1,122 @@
+/* ============================================================
+   PLOTTER PAGE — centered vinyl composition
+   Layer timelines: js/songs/inbalim.js (INBALIM_LAYERS)
+   This file handles page layout, disc scale, and canvas stacking.
+   ============================================================ */
+
+.plotter-page {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--color-white);
+}
+
+/* ============================================================
+   RECORD COMPOSITION
+   ------------------------------------------------------------
+   --plotter-vinyl-size  : black disc only — may crop past viewport
+   --plotter-label-size  : cream center label — fixed, never scales
+                           with the vinyl
+   ============================================================ */
+:root {
+  --plotter-vinyl-size: 175vmin;
+  --plotter-label-size: min(50vmin, 400px); /* ~22% smaller than prior */
+  --plotter-spin-duration: 97s;
+}
+
+/* ---------- centered record stage ---------- */
+
+.plotter-viewport {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Vinyl stage — disc, artwork, and label rotate together as one object */
+.plotter-spin-group {
+  position: relative;
+  width: var(--plotter-vinyl-size);
+  height: var(--plotter-vinyl-size);
+  flex-shrink: 0;
+  transform-origin: center center;
+  animation: spin var(--plotter-spin-duration) linear infinite;
+  animation-play-state: paused;
+  will-change: transform;
+}
+
+.plotter-disc {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #1c1c1c;
+}
+
+/* ---------- plotter SVG mount (on the disc surface) ---------- */
+
+.plotter-mount {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+  overflow: visible;
+}
+
+.plotter-mount svg.plotter-layer {
+  overflow: visible;
+}
+
+/* legacy canvas selectors kept for reference — unused on this page */
+.plotter-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0; /* toggled by composition-engine.js per layer */
+}
+
+.plotter-canvas-plants {
+  z-index: 1;
+  opacity: 0;
+}
+
+.plotter-canvas-zoetrope {
+  z-index: 2;
+  opacity: 0;
+}
+
+/* ---------- centre label (above engravings) ---------- */
+
+.plotter-label-layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.plotter-label {
+  width: var(--plotter-label-size);
+  height: var(--plotter-label-size);
+  flex-shrink: 0;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.plotter-label-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
