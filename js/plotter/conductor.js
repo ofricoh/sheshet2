@@ -312,7 +312,7 @@
       );
       transport.onTime(drawFrame);
       transport.start();
-      transport._emit();
+      transport.resetToStart();
       console.log("[plotter:boot] transport ready");
     } else {
       drawFrame(0);

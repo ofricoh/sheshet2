@@ -175,15 +175,6 @@
       .finished.catch(() => {});
   }
 
-  function resumePlaybackIfNeeded(wasPlaying) {
-    if (!wasPlaying) return;
-
-    const audio = getMainAudio();
-    if (!audio) return;
-
-    audio.play().catch(() => {});
-  }
-
   function navigateWithTransition(href, direction) {
     const viewport = document.querySelector(".plotter-viewport");
     const spinEl = document.getElementById("plotterSpinGroup");
@@ -196,9 +187,7 @@
 
     document.body.classList.add("is-track-transition");
 
-    const wasPlaying = Boolean(audio && !audio.paused);
-
-    if (audio && wasPlaying) {
+    if (audio && !audio.paused) {
       audio.pause();
     }
 
@@ -230,7 +219,6 @@
       writeTransitionPayload({
         direction,
         rollDeg,
-        wasPlaying,
       });
       window.location.href = href;
     });
@@ -253,15 +241,9 @@
       spinEl.style.transform = "";
     }
 
-    applyContinuousSpin(
-      spinEl,
-      RESTING_ANGLE,
-      payload.wasPlaying
-    );
+    applyContinuousSpin(spinEl, RESTING_ANGLE, false);
     removeTransitionSpinStyle();
     clearTransitionPayload();
-
-    resumePlaybackIfNeeded(payload.wasPlaying);
   }
 
   function initEnterTransition() {

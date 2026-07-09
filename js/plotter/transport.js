@@ -27,6 +27,32 @@
 
       this._tick = this._tick.bind(this);
       this._wire();
+      this.resetToStart();
+      this._wirePageshow();
+    }
+
+    /** Pause all audio, rewind to 0, and render the idle frame. */
+    resetToStart() {
+      if (this.audio) {
+        this.audio.pause();
+        this.audio.currentTime = 0;
+      }
+      for (const el of this.analysisAudios) {
+        if (!el) continue;
+        el.pause();
+        el.currentTime = 0;
+      }
+      if (this.timeline) this.timeline.value = "0";
+      this._setPlaying(false);
+      this._lastT = -1;
+      this._emit();
+    }
+
+    _wirePageshow() {
+      window.addEventListener("pageshow", (event) => {
+        if (!event.persisted) return;
+        this.resetToStart();
+      });
     }
 
     onTime(fn) {
